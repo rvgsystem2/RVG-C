@@ -20,7 +20,8 @@
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left border border-gray-200 rounded-lg overflow-hidden">
-                        <thead class="bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 uppercase font-semibold text-xs">
+                        <thead
+                            class="bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 uppercase font-semibold text-xs">
                             <tr>
                                 <th class="px-4 py-3">Category</th>
                                 <th class="px-4 py-3">Short Description</th>
@@ -36,8 +37,7 @@
                                     <td class="px-4 py-3">
                                         @if ($detail->image)
                                             <img src="{{ asset('storage/' . $detail->image) }}"
-                                                alt="{{ $detail->image_alt }}"
-                                                class="w-20 h-14 object-cover rounded">
+                                                alt="{{ $detail->image_alt }}" class="w-20 h-14 object-cover rounded">
                                         @else
                                             <span class="text-gray-400 italic">No Image</span>
                                         @endif
@@ -51,8 +51,7 @@
                                             </a>
 
                                             <form action="{{ route('service-detail.delete', $detail->id) }}"
-                                                method="POST"
-                                                onsubmit="deleteServiceDetail(event)"
+                                                method="POST" onsubmit="deleteServiceDetail(event)"
                                                 class="inline-block">
                                                 @csrf
                                                 @method('DELETE')
@@ -85,10 +84,12 @@
     <!-- Modal -->
     <div id="serviceModal"
         class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 overflow-y-auto flex justify-center items-center">
-        <div class="bg-white w-full max-w-3xl mx-4 my-8 p-6 rounded shadow-lg relative animate__animated animate__fadeInDown">
+        <div
+            class="bg-white w-full max-w-3xl mx-4 my-8 p-6 rounded shadow-lg relative animate__animated animate__fadeInDown">
             <h2 class="text-xl font-bold mb-4" id="modalTitle">Add Service Detail</h2>
 
-            <form id="serviceForm" action="{{ route('service-detail.store') }}" method="POST" enctype="multipart/form-data">
+            <form id="serviceForm" action="{{ route('service-detail.store') }}" method="POST"
+                enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="detail_id" id="detail_id">
 
@@ -101,7 +102,7 @@
                         <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
                         <select name="category_id" id="category_id" class="w-full border rounded px-3 py-2">
                             <option value="">Select Category</option>
-                            @foreach($categories as $cat)
+                            @foreach ($categories as $cat)
                                 <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                             @endforeach
                         </select>
@@ -122,15 +123,13 @@
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Image Alt Text</label>
-                        <input type="text" name="image_alt" id="image_alt"
-                            class="w-full border rounded px-3 py-2">
+                        <input type="text" name="image_alt" id="image_alt" class="w-full border rounded px-3 py-2">
                     </div>
                 </div>
 
                 <div class="mt-4">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                    <textarea name="description" id="description" rows="5"
-                        class="w-full border rounded px-3 py-2"></textarea>
+                    <textarea name="description" id="description" rows="5" class="w-full border rounded px-3 py-2"></textarea>
                 </div>
 
                 <div class="mt-4 flex justify-end gap-3">
@@ -138,8 +137,7 @@
                         class="px-4 py-2 bg-gray-400 text-white rounded">
                         Cancel
                     </button>
-                    <button type="submit" id="submitBtn"
-                        class="px-4 py-2 bg-green-600 text-white rounded">
+                    <button type="submit" id="submitBtn" class="px-4 py-2 bg-green-600 text-white rounded">
                         Save
                     </button>
                 </div>
@@ -170,9 +168,9 @@
             document.getElementById('modalTitle').innerText = detail ? 'Edit Service Detail' : 'Add Service Detail';
             document.getElementById('detail_id').value = detail?.id ?? '';
 
-            form.action = detail
-                ? `/service-detail/update/${detail.id}`
-                : `{{ route('service-detail.store') }}`;
+            form.action = detail ?
+                `/service-detail/update/${detail.id}` :
+                `{{ route('service-detail.store') }}`;
 
             document.getElementById('category_id').value = detail?.category_id ?? '';
             document.getElementById('sort_description').value = detail?.sort_description ?? '';
@@ -292,7 +290,8 @@
                 const response = await fetch(form.action, {
                     method: 'POST',
                     headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute(
+                            'content'),
                         'Accept': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest'
                     },
@@ -339,7 +338,8 @@
                 const response = await fetch(form.action, {
                     method: 'POST',
                     headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute(
+                            'content'),
                         'Accept': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest'
                     },
