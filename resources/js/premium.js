@@ -81,4 +81,5 @@ async function initSculpture(){
  renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();if(raf)cancelAnimationFrame(raf);host.parentElement.classList.remove('has-webgl');host.replaceChildren();});resume();
  }catch{host.parentElement.classList.remove('has-webgl');}
 }
-initSculpture();
+if(document.querySelector('[data-three]')) initSculpture();
+import './agency.js';

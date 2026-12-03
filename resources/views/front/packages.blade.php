@@ -1,7 +1,11 @@
 @extends('component.main', ['seos'=>$seos ?? null])
 @section('page_class','rvg-premium')
 @section('content')
-@include('front.partials.page-hero',['eyebrow'=>'Our packages','title'=>'The right start for your next big step.','intro'=>'Explore our current packages and choose the support that fits your business.'])
-<section class="rvg-section"><div class="rvg-wrap">@include('front.partials.package-cards')</div></section>
+<section class="rvg-page-hero ag-plans-hero"><div class="rvg-wrap"><div class="ag-kicker">CREATIVE SUPPORT. ALL YEAR ROUND.</div><div class="ag-plans-hero-grid"><div><h1>Your brand.<br>A whole year<br>of possibilities.</h1><p>Daily jewellery creatives, festival content and rate posts. Find the support that fits your business.</p><a class="rvg-btn" href="#all-plans">Explore the plans</a></div><div class="ag-price-sculpture" aria-hidden="true"><div class="ag-price-orbit"></div><div class="ag-floating-plan back"><small>CREATIVE SUPPORT</small><strong>365</strong><span>DAYS OF BRAND PRESENCE</span></div><div class="ag-floating-plan front"><small>REAL VICTORY GROUPS</small><strong>Your brand.<br>Every day.</strong><span>POSTERS · VIDEOS · DAILY RATES</span><i></i><i></i><i></i></div></div></div></div></section>
+<section class="rvg-section ag-plans-section" id="all-plans"><div class="rvg-wrap"><div class="rvg-section-head"><div><div class="ag-kicker">CHOOSE YOUR CREATIVE PARTNER</div><h2>A plan for your<br>next chapter.</h2></div><p>Explore the inclusions, compare the options and view full details before choosing.</p></div>
+@if(($planLabels ?? collect())->isNotEmpty())<nav class="rvg-filters" aria-label="Package types"><a class="rvg-filter" href="{{ route('packages') }}" @if(!request('plan')) aria-current="page" @endif>All plans</a>@foreach($planLabels as $label)<a class="rvg-filter" href="{{ route('packages',['plan'=>$label]) }}" @if(request('plan')===$label) aria-current="page" @endif>{{ $label }}</a>@endforeach</nav>@endif
+@include('front.partials.package-cards')
+@if(isset($packages) && method_exists($packages,'links'))<div class="rvg-pagination">{{ $packages->links() }}</div>@endif
+</div></section><section class="rvg-section"><div class="rvg-wrap ag-plan-help"><div><div class="ag-kicker">NEED SOMETHING DIFFERENT?</div><h2>Let’s find your fit.</h2><p>For custom creative work, software or a complete digital marketing plan, talk to our team.</p></div><a class="rvg-btn" href="{{ route('contact',['service'=>'Package consultation']) }}">Help me choose</a></div></section>
 @include('front.partials.cta')
 @endsection

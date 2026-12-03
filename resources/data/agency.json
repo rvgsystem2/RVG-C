@@ -1,0 +1,277 @@
+{
+  "services": [
+    {
+      "name": "Social media that starts conversations.",
+      "short": "Social media & content",
+      "category": "Social",
+      "icon": "\u25ce",
+      "description": "A consistent voice, a considered content calendar and creative that earns its place in the feed.",
+      "tags": [
+        "Social strategy",
+        "Reels & video",
+        "Daily creatives"
+      ],
+      "image": "collaboration"
+    },
+    {
+      "name": "Performance with a purpose.",
+      "short": "Performance marketing",
+      "category": "Marketing",
+      "icon": "\u2301",
+      "description": "Google and Meta campaigns built around your audience, your offer and a clear conversion journey.",
+      "tags": [
+        "Google Ads",
+        "Meta Ads",
+        "Campaign reporting"
+      ],
+      "image": "analytics"
+    },
+    {
+      "name": "Brands with their own point of view.",
+      "short": "Brand identity & design",
+      "category": "Branding",
+      "icon": "\u2733",
+      "description": "From the first logo sketch to the last packaging detail, make every interaction feel unmistakably yours.",
+      "tags": [
+        "Visual identity",
+        "Packaging",
+        "Brand guidelines"
+      ],
+      "image": "design"
+    },
+    {
+      "name": "Websites made to move people.",
+      "short": "Websites & ecommerce",
+      "category": "Web",
+      "icon": "\u2318",
+      "description": "Responsive business websites and ecommerce experiences where considered design meets useful technology.",
+      "tags": [
+        "Laravel",
+        "Ecommerce",
+        "Landing pages"
+      ],
+      "image": "workspace"
+    },
+    {
+      "name": "Be found where it matters.",
+      "short": "SEO & Google Business",
+      "category": "Marketing",
+      "icon": "\u25c9",
+      "description": "Build a stronger local presence with useful content, technical SEO and a well-maintained Google Business Profile.",
+      "tags": [
+        "Local SEO",
+        "Content strategy",
+        "Technical SEO"
+      ],
+      "image": "strategy"
+    },
+    {
+      "name": "Better tools. Smoother business.",
+      "short": "Apps & business software",
+      "category": "Web",
+      "icon": "\u25a6",
+      "description": "Mobile apps, CRM and business tools designed around the way your team and customers actually work.",
+      "tags": [
+        "Flutter apps",
+        "CRM systems",
+        "API integration"
+      ],
+      "image": "workspace"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Brand design & creative communication",
+      "category": "Graphic Services",
+      "label": "Published studio showcase",
+      "image_path": "images/brand/project-0.png",
+      "description": "Logo, packaging and visual communication for digital and print."
+    },
+    {
+      "name": "Digital campaigns & lead generation",
+      "category": "Digital Marketing",
+      "label": "Published studio showcase",
+      "image_path": "images/brand/project-1.png",
+      "description": "Creative and campaign planning across search and social channels."
+    },
+    {
+      "name": "Responsive website experiences",
+      "category": "Website development",
+      "label": "Published studio showcase",
+      "image_path": "images/brand/project-2.png",
+      "description": "Modern, mobile-friendly websites for a clear digital presence."
+    }
+  ],
+  "process": [
+    {
+      "title": "First, we listen.",
+      "text": "We get to know your business, your customers and what a successful outcome looks like.",
+      "detail": "Discovery workshop \u00b7 Audience research \u00b7 Business goals"
+    },
+    {
+      "title": "Then, we find your angle.",
+      "text": "A clear strategy connects your brand story to the people who need to hear it.",
+      "detail": "Brand positioning \u00b7 Channel planning \u00b7 Creative direction"
+    },
+    {
+      "title": "Make it worth noticing.",
+      "text": "Designers, developers and marketers work together to turn the plan into something tangible.",
+      "detail": "Design & content \u00b7 Development \u00b7 Collaborative reviews"
+    },
+    {
+      "title": "Launch. Learn. Keep moving.",
+      "text": "We launch carefully, review what is working and refine the next steps with you.",
+      "detail": "Quality checks \u00b7 Reporting \u00b7 Ongoing optimisation"
+    }
+  ],
+  "faqs": [
+    [
+      "Can we start with just one service?",
+      "Absolutely. Start with a website, social media creatives or a focused campaign. We can build a broader plan as your priorities evolve."
+    ],
+    [
+      "Do you work with businesses outside Kanpur?",
+      "Yes. We collaborate remotely using calls, shared feedback and scheduled reviews, so location does not need to limit the work."
+    ],
+    [
+      "How do you decide the budget?",
+      "We discuss your goals, scope, required deliverables and timelines before sharing a proposal. Advertising spend and third-party costs are agreed separately."
+    ],
+    [
+      "Will I be able to manage my website?",
+      "We can plan an admin panel around the content you need to update. The exact controls and training are included in your project scope."
+    ],
+    [
+      "Can you guarantee leads or sales?",
+      "No agency can promise a specific result. We agree on practical goals, track the right metrics and improve campaigns using the available data."
+    ]
+  ],
+  "insights": [
+    {
+      "title": "A content calendar your business can actually keep up with.",
+      "category": "Social media",
+      "image": "collaboration",
+      "text": "Start with three useful pillars: educate, demonstrate and connect. Pick a publishing rhythm your team can sustain, batch your creative work and reserve space for timely stories. Review saves, conversations and enquiries alongside reach."
+    },
+    {
+      "title": "Before you run an ad, fix the landing experience.",
+      "category": "Performance",
+      "image": "analytics",
+      "text": "Match the page headline to your ad, explain one clear offer and make the next step easy on mobile. Check load speed, enquiry forms and conversion tracking before increasing your budget."
+    },
+    {
+      "title": "Your brand is more than the logo on your posts.",
+      "category": "Brand strategy",
+      "image": "design",
+      "text": "A recognisable brand connects its colours, typography, photography and tone of voice. Document those choices in a simple brand guide so your website, packaging and social content feel like one business."
+    }
+  ],
+  "software": [
+    {
+      "name": "RVG HRMS - Attendance Management",
+      "description": "Attendance, shift and leave management, with reports for your people operations.",
+      "url": "https://rvghrms.com/",
+      "image": "images/brand/software-0.png",
+      "category": "HR & teams",
+      "features": [
+        "Attendance",
+        "Leave management",
+        "Reports"
+      ]
+    },
+    {
+      "name": "QR WALE- QR code Solution",
+      "description": "Share business information, product links and offers through branded QR experiences.",
+      "url": "https://qrwale.com/",
+      "image": "images/brand/software-1.png",
+      "category": "QR solutions",
+      "features": [
+        "Business profiles",
+        "Product links",
+        "Shareable QR"
+      ]
+    },
+    {
+      "name": "My Victory - Billing",
+      "description": "Manage invoices, customer records, payment tracking and business reporting.",
+      "url": "https://myvictory.in/",
+      "image": "images/brand/software-2.png",
+      "category": "Billing & retail",
+      "features": [
+        "Invoicing",
+        "Customers",
+        "Payments"
+      ]
+    },
+    {
+      "name": "RVGWP - WhatsApp Business API Solution",
+      "description": "Connect customer messaging, campaign updates and automated notifications using WhatsApp.",
+      "url": "https://rvgwp.com/",
+      "image": "images/brand/software-3.png",
+      "category": "Messaging",
+      "features": [
+        "Notifications",
+        "Campaigns",
+        "Messaging"
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "name": "Basic Jewellery Package (365 Days)",
+      "label": "Basic Package",
+      "price": 3999,
+      "original_price": 4999,
+      "duration_days": 365,
+      "features": [
+        "365 daily jewellery creatives",
+        "25\u201330 festive videos",
+        "Branding & multilingual content",
+        "Delivered through the app"
+      ],
+      "description": "Daily branded creative support for your jewellery business.",
+      "image": "images/brand/plan-0.jpg",
+      "details_url": "https://www.realvictorygroups.com/packages/details/basic-jewellery-package-365-days",
+      "buy_url": "https://www.realvictorygroups.com/packages/2/buy"
+    },
+    {
+      "name": "Basic Jewellery Festival Package (365 days)",
+      "label": "Festival Package",
+      "price": 3000,
+      "original_price": 3540,
+      "duration_days": 365,
+      "features": [
+        "Images for Indian festivals",
+        "25\u201330 major-festival videos",
+        "Jewellery category-specific designs",
+        "Delivered through the app"
+      ],
+      "description": "A year of festival-led jewellery content.",
+      "image": "images/brand/plan-1.jpg",
+      "details_url": "https://www.realvictorygroups.com/packages/details/basic-jewellery-festival-package-365-days",
+      "buy_url": "https://www.realvictorygroups.com/packages/3/buy"
+    },
+    {
+      "name": "Daily Gold/Silver Rate Creative Package (365 Days)",
+      "label": "Daily Rate Package",
+      "price": 4999,
+      "original_price": 7999,
+      "duration_days": 365,
+      "features": [
+        "Daily Gold / Silver / Diamond rate posts",
+        "365 days of branded rate creatives",
+        "You provide the daily rates",
+        "Festival creatives and videos excluded"
+      ],
+      "description": "Keep customers informed with branded daily rate posts.",
+      "image": "images/brand/plan-2.jpg",
+      "details_url": "https://www.realvictorygroups.com/packages/details/daily-goldsilver-rate-creative-package-365-days",
+      "buy_url": "https://www.realvictorygroups.com/packages/4/buy"
+    }
+  ],
+  "source": {
+    "url": "https://www.realvictorygroups.com/",
+    "snapshot_date": "2026-12-03",
+    "notes": "Published public catalog snapshot. The three portfolio entries are service showcases, not named client case studies."
+  }
+}

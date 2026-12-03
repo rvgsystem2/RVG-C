@@ -2,6 +2,7 @@
 <html lang="en"><head>
     @php
         $seo = $seos ?? null;
+        $isLegacyLegal = request()->routeIs('privacy-policy', 'term', 'refund_policy', 'cancellation_policy') || request()->is('privacy_policy');
         // dd($seos);
     @endphp
     <meta charset="utf-8">
@@ -156,10 +157,11 @@
 <link rel="icon" href="{{ asset('logo.png') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('front-asset/css/bootstrap.min.css') }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
 @vite(['resources/css/premium.css', 'resources/js/premium.js'])
+@unless($isLegacyLegal)<link rel="stylesheet" href="{{ asset('agency.css') }}?v=work-ribbon-4">@endunless
 @stack('styles')
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D28Z1KG941"></script>
