@@ -1,0 +1,1 @@
+<section class="rvg-page-hero"><div class="rvg-wrap"><div class="ag-kicker">{{ $eyebrow }}</div><h1>{{ $title }}</h1><p>{{ $intro ?? '' }}</p></div></section>

@@ -25,8 +25,33 @@ use PHPUnit\Event\Code\Test;
 
 class HomeController extends Controller
 {
+/** Static marketing pages can be viewed before the database/CMS is connected. */
+private function agencyView(string $page)
+{
+    $data = array_fill_keys([
+        'projects', 'categories', 'serviceCategories', 'abouts', 'banners',
+        'products', 'testimonials', 'teams', 'packages',
+    ], collect());
+    $data['seos'] = null;
+    $data['blogs'] = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 6, 1, [
+        'path' => request()->url(),
+    ]);
+
+    $data = array_replace($data, app(\App\Services\AgencyCatalog::class)->load($page));
+    return view('front.' . $page, $data);
+}
+
+public function software()
+{
+    return $this->agencyView('software');
+}
+
 public function index()
 {
+    if (config('agency.static_mode')) {
+        return $this->agencyView('index');
+    }
+
     $projects = Project::latest()->get();
     $categories = $projects->pluck('project_category_name')->unique();
 
@@ -41,6 +66,10 @@ public function index()
 }
 
     public function about(){
+    if (config('agency.static_mode')) {
+        return $this->agencyView('about');
+    }
+
          $abouts=About::where('status', 'active')->get();
           $products = Product::where('status', 'active')->get();
           $teams=Team::where('status', 'active')->get();
@@ -52,6 +81,10 @@ public function index()
 
 
     public function service(){
+    if (config('agency.static_mode')) {
+        return $this->agencyView('service');
+    }
+
         $serviceCategories = ServiceCategory::with('serviceDetails')->where('status', 'active')->get();
           $projects = Project::latest()->get();
     $categories = $projects->pluck('project_category_name')->unique();
@@ -87,6 +120,10 @@ public function servicedetail($slug)
     // }
 
     public function contact(){
+    if (config('agency.static_mode')) {
+        return $this->agencyView('contact');
+    }
+
         $seos = Seo::where('page_type', 'contact')->first();
         return view('front.contact', compact('seos'));
     }
@@ -95,6 +132,10 @@ public function servicedetail($slug)
         return view('front.404');
     }
     public function project(){
+    if (config('agency.static_mode')) {
+        return $this->agencyView('project');
+    }
+
         $projects = Project::latest()->get();
 
     // Extract unique categories for filters
@@ -106,6 +147,10 @@ public function servicedetail($slug)
 
 public function blog()
 {
+    if (config('agency.static_mode')) {
+        return $this->agencyView('blog');
+    }
+
     $blogs = Blog::with('category')->latest()->paginate(6); // pagination added
     $seos = Seo::where('page_type', 'blog')->first();
     return view('front.blog', compact('blogs', 'seos'));
@@ -160,6 +205,10 @@ public function blogdetail($slug)
 
 
      public function packages(){
+    if (config('agency.static_mode')) {
+        return $this->agencyView('packages');
+    }
+
         $seos = Seo::where('page_type', 'packages')->first();
         $packages = Package::where('status', 'active')->get();
         return view('front.packages', compact('seos', 'packages'));
@@ -183,6 +232,7 @@ public function blogdetail($slug)
         'packages'   => $packages,
         'categories' => PackageCategory::where('status','active')->orderBy('name')->get(),
         'activeCat'  => $category,
+        'packages_from_database' => true,
     ]);
 }
 

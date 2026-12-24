@@ -82,6 +82,7 @@ Route::view('/thank-you', 'front.thankyou')->name('thankyou');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/service', [HomeController::class, 'service'])->name('service');
+Route::get('/software', [HomeController::class, 'software'])->name('software');
 Route::get('/packages', [HomeController::class, 'packages'])->name('packages');
 
 Route::get('/packages/category/{category}', [HomeController::class, 'packagesByCategory'])
