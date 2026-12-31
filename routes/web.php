@@ -106,19 +106,19 @@ Route::get('/career', [HomeController::class, 'career'])->name('career');
 Route::get('/application', [HomeController::class, 'application'])->name('application');
 Route::post('/application/store', [\App\Http\Controllers\JobApplicationController::class, 'store'])->name('application.store');
 
-Route::post('/contact/store', [App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');
+Route::post('/contact/store', [App\Http\Controllers\ContactController::class, 'store'])->middleware('throttle:20,1')->name('contact.store');
+
+// Naye design ke pages: free tools aur har trade ka page
+foreach (array_keys(\App\Http\Controllers\SiteController::PAGES) as $page) {
+    Route::get('/'.$page, [\App\Http\Controllers\SiteController::class, 'page'])->defaults('page', $page)->name('site.'.$page);
+}
+Route::get('/enquiry-token', [\App\Http\Controllers\SiteController::class, 'token'])->name('site.token');
+Route::post('/munshi', [\App\Http\Controllers\MunshiController::class, 'reply'])->middleware('throttle:20,10')->name('munshi.reply');
+Route::post('/dukaan-setup', [\App\Http\Controllers\MunshiController::class, 'setup'])->middleware('throttle:10,10')->name('munshi.setup');
 
 // SITEMAPS URLS
-Route::get('/sitemap.xml', function(){
-    return response()->view('sitemap')->header('Content-Type', 'application/xml');
-});
-
-Route::get('/blog-sitemap.xml', function(){
-    return response()->view('blog-sitemap')->header('Content-Type', 'application/xml');
-});
-
-
-
+Route::get('/sitemap.xml', [\App\Http\Controllers\SiteController::class, 'sitemap']);
+Route::get('/blog-sitemap.xml', [\App\Http\Controllers\SiteController::class, 'blogSitemap']);
 
 // DAshboard route
 

@@ -3,7 +3,25 @@
     @php
         $seo = $seos ?? null;
         $isLegacyLegal = request()->routeIs('privacy-policy', 'term', 'refund_policy', 'cancellation_policy') || request()->is('privacy_policy');
-        // dd($seos);
+        // Admin panel mein SEO na likha ho to har page ka apna title aur description.
+        $rvgSeo = [
+            'project' => ['Our Work: Design, Campaigns and Websites | Real Victory Groups', 'Brand design, digital campaigns and websites from the Real Victory Groups studio in Kanpur.'],
+            'software' => ['Billing, HRMS, QR and WhatsApp Software | Real Victory Groups', 'My Victory Billing, RVG HRMS, QR WALE and RVGWP: business software built and run by Real Victory Groups, Kanpur.'],
+            'packages' => ['Jewellery Festival and Daily Rate Post Packages | RVG', 'Yearly packages for jewellers: festival posts, daily creatives and gold rate posts with your logo. See prices and buy online.'],
+            'packages.byCategory' => ['Creative Packages for Your Business | Real Victory Groups', 'Yearly creative packages with your logo from Real Victory Groups. Compare what is included and buy online.'],
+            'blog' => ['Marketing, Design and Website Insights | Real Victory Groups', 'Practical articles on digital marketing, websites and design for Indian businesses, from the Real Victory Groups studio.'],
+            'career' => ['Careers at Real Victory Groups, Kanpur | Open Jobs', 'See open jobs in design, marketing and development at Real Victory Groups, Kanpur, and send your resume.'],
+            'application' => ['Real Victory Groups Daily Post App for Business Posts', 'Download the Real Victory Groups Daily Post app and get your finished festival and daily business posts on your phone.'],
+            'privacy-policy' => ['Privacy Policy | Real Victory Groups', 'How Real Victory Groups collects, uses and protects the information you share on this website.'],
+            'term' => ['Terms and Conditions | Real Victory Groups', 'The terms for using the Real Victory Groups website, packages and services.'],
+            'refund_policy' => ['Cancellation and Refund Policy | Real Victory Groups', 'When and how you can cancel a Real Victory Groups package and ask for a refund.'],
+            'cancellation_policy' => ['Cancellation Policy | Real Victory Groups', 'How to cancel a Real Victory Groups package or service.'],
+        ][request()->route()?->getName()] ?? null;
+        if (request()->routeIs('packages.details') && isset($package)) {
+            $rvgSeo = [\Illuminate\Support\Str::limit($package->name, 60).' | RVG', \Illuminate\Support\Str::limit(strip_tags((string) ($package->short_description ?: $package->name)), 155)];
+        } elseif (request()->routeIs('blogdetail') && isset($blog)) {
+            $rvgSeo = [\Illuminate\Support\Str::limit($blog->title, 66), \Illuminate\Support\Str::limit(strip_tags((string) ($blog->sort_content ?: $blog->title)), 155)];
+        }
     @endphp
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -152,7 +170,10 @@
     @endif
 
 
-@if(empty($seo?->title) && empty($seo?->meta_title))<title>Real Victory Groups — Design. Build. Grow.</title>@endif
+@if(empty($seo?->title) && empty($seo?->meta_title))<title>{{ $rvgSeo[0] ?? 'Real Victory Groups — Design. Build. Grow.' }}</title>@endif
+@if(empty($seo?->meta_description) && $rvgSeo)<meta name="description" content="{{ $rvgSeo[1] }}">@endif
+@if(empty($seo?->canonical_url) && request()->isMethod('get'))<link rel="canonical" href="{{ config('rvg.site_url').(request()->path() === '/' ? '/' : '/'.request()->path()) }}">@endif
+@if(empty($seo?->og_image))<meta property="og:image" content="{{ config('rvg.site_url') }}/img/share.jpg">@endif
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <link rel="icon" href="{{ asset('logo.png') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,6 +183,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
 @vite(['resources/css/premium.css', 'resources/js/premium.js'])
 @unless($isLegacyLegal)<link rel="stylesheet" href="{{ asset('agency.css') }}?v=work-ribbon-4">@endunless
+@if(config('rvg.new_design'))<link rel="stylesheet" href="{{ asset('css/rvg-shell.css') }}?v=1">@endif
 @stack('styles')
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D28Z1KG941"></script>

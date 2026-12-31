@@ -133,9 +133,11 @@
                                 
                             @endcan
 
+                            @can('view careers')
                             <x-nav-link :href="route('applications.index')" :active="request()->routeIs('applications.index')">
                                 <i class="fas fa-tachometer-alt mr-1"></i> Applications
                             </x-nav-link>
+                            @endcan
 
                             @can('view about')
                                 <x-nav-link :href="route('about.index')" :active="request()->routeIs('about.*')" class="block px-4 py-2 text-left">

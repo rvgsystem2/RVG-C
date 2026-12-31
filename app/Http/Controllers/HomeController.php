@@ -32,7 +32,7 @@ private function agencyView(string $page)
         'projects', 'categories', 'serviceCategories', 'abouts', 'banners',
         'products', 'testimonials', 'teams', 'packages',
     ], collect());
-    $data['seos'] = null;
+    $data['seos'] = \App\Support\PageSeo::forPage($page);
     $data['blogs'] = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 6, 1, [
         'path' => request()->url(),
     ]);
@@ -48,6 +48,10 @@ public function software()
 
 public function index()
 {
+    if (config('rvg.new_design')) {
+        return app(SiteController::class)->home();
+    }
+
     if (config('agency.static_mode')) {
         return $this->agencyView('index');
     }
@@ -66,6 +70,10 @@ public function index()
 }
 
     public function about(){
+    if (config('rvg.new_design')) {
+        return app(SiteController::class)->about();
+    }
+
     if (config('agency.static_mode')) {
         return $this->agencyView('about');
     }
@@ -81,6 +89,10 @@ public function index()
 
 
     public function service(){
+    if (config('rvg.new_design')) {
+        return app(SiteController::class)->services();
+    }
+
     if (config('agency.static_mode')) {
         return $this->agencyView('service');
     }
@@ -95,6 +107,10 @@ public function index()
 
 public function servicedetail($slug)
 {
+    if (config('rvg.new_design') && $page = app(SiteController::class)->service($slug)) {
+        return $page;
+    }
+
     $category = ServiceCategory::with('serviceDetails')->where('slug', $slug)->firstOrFail();
 
     $firstService = $category->serviceDetails->first();
@@ -120,6 +136,10 @@ public function servicedetail($slug)
     // }
 
     public function contact(){
+    if (config('rvg.new_design')) {
+        return app(SiteController::class)->contact();
+    }
+
     if (config('agency.static_mode')) {
         return $this->agencyView('contact');
     }
@@ -311,7 +331,7 @@ public function interestStore(Request $r) {
 
     // Admin ko email
     try {
-        $to = "realvictorygroups@gmail.com"; // Real Victory Groups
+        $to = array_filter(array_map('trim', explode(',', config('rvg.enquiry_email'))));
         Mail::to($to)->send(new InterestedLeadMail($lead));
         // Agar queue use karna ho: Mail::to($to)->queue(new InterestedLeadMail($lead));
     } catch (\Throwable $e) {

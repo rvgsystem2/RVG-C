@@ -5,6 +5,7 @@ namespace App\Mail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -29,7 +30,9 @@ class Contact extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Contact Form Submission',
+            subject: 'New enquiry: '.$this->contact->name.($this->contact->phone ? ', '.$this->contact->phone : ''),
+            // Email mein Reply dabane par jawab seedha customer ko jata hai.
+            replyTo: $this->contact->email ? [new Address($this->contact->email, $this->contact->name)] : [],
         );
     }
 

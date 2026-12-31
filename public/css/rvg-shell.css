@@ -1,0 +1,11 @@
+/* Purane pages (Portfolio, Software, Packages, Insights, Careers, policies) ka menu aur footer naye design jaisa. Page ke andar ka content nahi badalta. */
+.rvg-nav{background:#0b0716!important;border-bottom:1px solid #ffffff1f!important;box-shadow:none!important}
+.rvg-brand{background:#fff;border-radius:99px;padding:6px 20px 5px 14px;display:inline-flex;align-items:center;flex:none}
+.rvg-nav .rvg-brand img,.rvg-footer .rvg-brand img{height:44px!important;width:auto!important;max-height:44px!important;filter:none!important}
+.rvg-links a{color:#fff!important}.rvg-links a:hover,.rvg-links a[aria-current=page]{color:#ff9d8a!important}
+.rvg-menu{color:#fff!important;border-color:#ffffff80!important;background:none!important}
+.rvg-footer{background:#0b0716!important}
+.rvg-footer-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:34px 0;border-top:1px solid #ffffff26}
+.rvg-footer-more h4{margin:0 0 10px}.rvg-footer-more a{display:block;padding:6px 0;text-decoration:none}
+@media(max-width:900px){.rvg-links{background:#191229!important}.rvg-footer-more{grid-template-columns:repeat(2,minmax(0,1fr))}.rvg-footer-more a{padding:10px 0}}
+@media(max-width:640px){.rvg-nav .rvg-brand img{height:34px!important}.rvg-brand{padding:5px 14px 4px 10px}}

@@ -24,6 +24,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Website ke error logs (/log-viewer) sirf Super Admin dekh sake.
+        Gate::define('viewLogViewer', fn (?\App\Models\User $user = null) => (bool) $user?->hasRole('Super Admin'));
+
         Gate::before(function ($user, $ability) {
             return $user->hasRole('Super Admin') ? true : null;
         });

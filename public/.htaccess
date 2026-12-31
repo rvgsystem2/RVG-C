@@ -5,6 +5,11 @@
 
     RewriteEngine On
 
+    # Website ka ek hi pata: bina www wala www par jaye. Sirf page kholne par, form bhejne par nahi.
+    RewriteCond %{HTTP_HOST} ^realvictorygroups\.com$ [NC]
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteRule ^ https://www.realvictorygroups.com%{REQUEST_URI} [R=301,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
