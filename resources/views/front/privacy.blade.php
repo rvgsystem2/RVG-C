@@ -97,7 +97,9 @@
                     <li>Requesting the deletion of your personal data.</li>
                     <li>Opting out of email marketing communications</li>
                 </ul>
-                <p>If you wish to exercise any of these rights, please contact us at [Insert Contact Information].</p>
+                <p>If you wish to exercise any of these rights, please contact us using the details in the <a href="#contact_us" color="blue">"Contact
+                    Us" </a> section of this Privacy Policy.
+                </p>
             </div>
 
 
@@ -108,42 +110,216 @@
                     periodically to stay informed about how we are protecting your information.</p>
             </div>
 
-                <div class="col-lg-12 lg:px-5 md:px-4 px-4 ">
-                  <h4 class="fw-bold text-black mb-4">8. Content Usage Disclaimer</h4>
+            <div class="col-lg-12 lg:px-5 md:px-4 px-4 ">
+                <h4 class="fw-bold text-black mb-4">8. Content Usage Disclaimer</h4>
 
-                  <p>
-                    At <strong>Real Victory Groups</strong>, we are committed to providing high-quality design content to support your business promotion. However, please take note of the following important points regarding the usage of daily creative materials:
-                  </p>
+                <p>
+                At <strong>Real Victory Groups</strong>, we are committed to providing high-quality design content to support your business promotion. However, please take note of the following important points regarding the usage of daily creative materials:
+                </p>
 
-                  <h6 class="fw-semibold mt-4">Third-Party Assets</h6>
-                  <p>
-                    Some of the visual elements (such as images, icons, or backgrounds) used in our designs may be sourced from publicly available platforms on the internet that are assumed to be royalty-free or under open-use licenses at the time of creation.
-                  </p>
+                <h6 class="fw-semibold mt-4">Third-Party Assets</h6>
+                <p>
+                Some of the visual elements (such as images, icons, or backgrounds) used in our designs may be sourced from publicly available platforms on the internet that are assumed to be royalty-free or under open-use licenses at the time of creation.
+                </p>
 
-                  <h6 class="fw-semibold mt-4">No Ownership Guarantee</h6>
-                  <p>
-                    We do not claim ownership over all such third-party content. While we make reasonable efforts to avoid copyrighted material, we cannot guarantee that every visual asset is free from copyright restrictions.
-                  </p>
+                <h6 class="fw-semibold mt-4">No Ownership Guarantee</h6>
+                <p>
+                We do not claim ownership over all such third-party content. While we make reasonable efforts to avoid copyrighted material, we cannot guarantee that every visual asset is free from copyright restrictions.
+                </p>
 
-                  <h6 class="fw-semibold mt-4">Client Responsibility</h6>
-                  <p>
-                    By using our creative content, you agree to use it at your own discretion. If you have strict copyright requirements, we recommend verifying the content independently before publishing it on official or paid platforms.
-                  </p>
+                <h6 class="fw-semibold mt-4">Client Responsibility</h6>
+                <p>
+                By using our creative content, you agree to use it at your own discretion. If you have strict copyright requirements, we recommend verifying the content independently before publishing it on official or paid platforms.
+                </p>
 
-                  <h6 class="fw-semibold mt-4">Takedown in Case of Claims</h6>
-                  <p>
-                    In the unlikely event of a copyright claim or infringement notice, you agree to remove the concerned post immediately upon request. Real Victory Groups will not be held liable for any legal disputes, penalties, or damages arising from the usage of such content.
-                  </p>
+                <h6 class="fw-semibold mt-4">Takedown in Case of Claims</h6>
+                <p>
+                In the unlikely event of a copyright claim or infringement notice, you agree to remove the concerned post immediately upon request. Real Victory Groups will not be held liable for any legal disputes, penalties, or damages arising from the usage of such content.
+                </p>
 
-                  <h6 class="fw-semibold mt-4">Custom Content Option</h6>
-                  <p class="mb-0">
-                    If you prefer fully licensed or original assets, we offer premium/custom design services where all materials used are guaranteed to be royalty-free or commercially licensed specifically for your brand.
-                  </p>
-                </div>
+                <h6 class="fw-semibold mt-4">Custom Content Option</h6>
+                <p class="mb-0">
+                If you prefer fully licensed or original assets, we offer premium/custom design services where all materials used are guaranteed to be royalty-free or commercially licensed specifically for your brand.
+                </p>
+            </div>
+<br>
+
+            <div class="col-lg-12 lg:px-5 md:px-4 px-4">
+
+                <h4 class="fw-bold text-black mb-4">
+                    9. WhatsApp Business Platform and Meta Integrations
+                </h4>
+
+                <p>
+                    <strong>Real Victory Groups</strong> provides technology services
+                    that help business clients communicate with their customers through
+                    the WhatsApp Business Platform and manage their presence on Meta
+                    platforms such as Facebook and Instagram. This section explains
+                    how we handle data in connection with those services.
+                </p>
+
+                <h6 class="fw-semibold mt-4">
+                    Data We Process for Our Business Clients
+                </h6>
+
+                <p>
+                    When a client connects their WhatsApp Business Account to our
+                    platform through Meta's Embedded Signup, we may process, on that
+                    client's behalf: the client's business name and WhatsApp Business
+                    Account and phone number identifiers, message templates, the
+                    content and metadata of messages sent and received through the
+                    platform, message delivery and read status information, and
+                    contact information.
+                </p>
+
+                <p>
+                    If a client chooses to connect a number that is already active
+                    on the WhatsApp Business app (coexistence) and agrees to share
+                    data during onboarding, we may also receive that client's contact
+                    list and one-to-one chat history as made available by Meta.
+                </p>
+
+                <p>
+                    For our social media posting service, when a client connects a
+                    Facebook Page or Instagram account, we may process the connected
+                    account identifiers and the content the client schedules or
+                    publishes through our platform.
+                </p>
+
+                <h6 class="fw-semibold mt-4">
+                    How We Use This Data
+                </h6>
+
+                <p>
+                    We use this data only to provide the services our clients have
+                    requested, including sending and receiving messages, managing
+                    message templates and phone numbers, synchronising contacts and
+                    chat history where the client has agreed to share them, publishing
+                    scheduled social media content, providing support, and maintaining
+                    the security and reliability of our platform.
+                </p>
+
+                <p>
+                    We do not sell this data, and we do not use our clients'
+                    customer data for our own marketing.
+                </p>
+
+                <h6 class="fw-semibold mt-4">
+                    Our Role
+                </h6>
+
+                <p>
+                    For message content and customer data, our business client is
+                    the controller of the data and we act as a processor on the
+                    client's instructions. Clients are responsible for obtaining
+                    any consent or opt-in required from their own customers before
+                    messaging them.
+                </p>
+
+                <h6 class="fw-semibold mt-4">
+                    Data Sharing
+                </h6>
+
+                <p>
+                    Data processed through these integrations is shared with
+                    Meta Platforms, Inc. as necessary to operate the WhatsApp
+                    Business Platform and Meta social media services, and with
+                    our hosting and infrastructure providers who process data
+                    on our behalf under appropriate safeguards. We may also
+                    disclose data where required by law.
+                </p>
+
+                <h6 class="fw-semibold mt-4">
+                    Data Retention and Deletion
+                </h6>
+
+                <p>
+                    We retain client data only for as long as needed to provide
+                    the service, comply with legal obligations, and resolve disputes.
+                    When a client disconnects their account or asks us to delete
+                    their data, we delete or anonymise the associated data from
+                    our active systems within a reasonable period, subject to
+                    any legal retention requirements.
+                </p>
+
+                <p>
+                    Access tokens issued by Meta are stored securely and are
+                    revoked or deleted when a client disconnects.
+                </p>
+
+                <h6 class="fw-semibold mt-4">
+                    Data Security
+                </h6>
+
+                <p class="mb-0">
+                    We use administrative, technical, and organisational measures
+                    designed to protect data processed through our platform
+                    against unauthorised access, loss, or misuse.
+                </p>
+
+            </div>
+
+            <div class="col-lg-12 lg:px-5 md:px-4 px-4">
+
+                <h4 class="fw-bold text-black mb-4">
+                    10. How to Request Deletion of Your Data
+                </h4>
+
+                <p>
+                    If you are a client of <strong>Real Victory Groups</strong>,
+                    or an end customer of one of our clients, and you want us
+                    to delete personal data we hold about you, please follow
+                    the instructions below.
+                </p>
+
+                <h6 class="fw-semibold mt-4">
+                    Submit a Data Deletion Request
+                </h6>
+
+                <p>
+                    Please email us at
+                    <a href="mailto:realvictorygroup@gmail.com?subject=Data%20Deletion%20Request">
+                        <strong>realvictorygroup@gmail.com</strong>
+                    </a>
+                    with the subject line <strong>"Data Deletion Request"</strong>
+                    and include the phone number, account, or business name
+                    associated with the data so we can locate it.
+                </p>
+
+                <h6 class="fw-semibold mt-4">
+                    Identity Verification
+                </h6>
+
+                <p>
+                    We may ask for information to verify your identity before
+                    completing the request.
+                </p>
+
+                <h6 class="fw-semibold mt-4">
+                    Data Deletion and Confirmation
+                </h6>
+
+                <p>
+                    Once verified, we will delete the data from our active
+                    systems and confirm completion by email, unless we are
+                    required by law to retain it.
+                </p>
+
+                <h6 class="fw-semibold mt-4">
+                    Data Collected by Our Business Clients
+                </h6>
+
+                <p class="mb-0">
+                    If your data was collected by one of our business clients,
+                    we may direct your request to that client, who controls
+                    the data, and assist them in completing the deletion.
+                </p>
+
+            </div>
 
 
             <div class="col-lg-12 lg:px-5 md:px-4 px-4 my-2">
-                <h4 class="mb-2">9. Contact Us</h4>
+                <h4 class="mb-2" id="contact_us">11. Contact Us</h4>
                 <p>If you have questions or concerns about this Privacy Policy, please contact us at:</p>
 
                 <p>Real Victory Groups</p>
