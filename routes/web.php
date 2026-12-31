@@ -90,7 +90,7 @@ Route::get('/packages/category/{category}', [HomeController::class, 'packagesByC
 
 // Route::get('/team', [HomeController::class, 'team'])->name('team');
 // Route::get('/testimonial', [HomeController::class, 'testimonial'])->name('testimonial');
-Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::get('/contact', [App\Http\Controllers\ContactController::class, 'show'])->name('contact');
 Route::get('/404', [HomeController::class, 'notFound'])->name('404');
 Route::get('/project', [HomeController::class, 'project'])->name('project');
 Route::get('/blogs', [HomeController::class, 'blog'])->name('blog');

@@ -10,6 +10,12 @@ use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
+    public function show()
+    {
+        return response()->view('front.contact-standalone')
+            ->header('Cache-Control', 'no-store, private');
+    }
+
     public function index()
     {
         $contacts = Contact::latest()->paginate(10);
@@ -18,10 +24,13 @@ class ContactController extends Controller
     }
 
     public function store(Request $request)
+
     {
-        // Yeh khana logon ko dikhta nahi. Bhara aaye to bhejne wala bot hai.
+        // Never confirm a save for a request rejected by the spam check.
         if ($request->filled('company_site')) {
-            return response()->json(['success' => true]);
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'company_site' => 'Please refresh the page and submit again. Leave the hidden website field empty.',
+            ]);
         }
 
         $validated = $request->validate([
@@ -47,15 +56,28 @@ class ContactController extends Controller
         ]);
 
         // Button do baar dab jaye to ek hi enquiry bane.
-        $repeat = Contact::where('created_at', '>', now()->subMinutes(2))
+        $contact = Contact::where('name', $validated['name'])
+            ->where('created_at', '>', now()->subMinutes(2))
             ->where('phone', $validated['phone'] ?? null)
             ->where('email', $validated['email'] ?? null)
             ->where('subject', $validated['subject'] ?? null)
             ->where('message', $validated['message'] ?? null)
-            ->exists();
+            ->first();
 
-        if (! $repeat) {
-            $contact = Contact::create($validated);
+        if (! $contact) {
+            try {
+                $contact = Contact::create($validated);
+            } catch (\Illuminate\Database\QueryException $e) {
+                Log::error('Contact enquiry database save failed', [
+                    'sqlstate' => $e->errorInfo[0] ?? null,
+                    'driver_code' => $e->errorInfo[1] ?? null,
+                ]);
+
+                $message = 'Your enquiry could not be saved. Please call us or try again later.';
+                return $request->expectsJson() || $request->ajax()
+                    ? response()->json(['success' => false, 'message' => $message], 500)
+                    : back()->withInput($request->except('company_site'))->withErrors(['enquiry' => $message]);
+            }
 
             // Email jawab dene ke baad jata hai. Email ruk bhi jaye to enquiry admin panel mein bani rehti hai.
             dispatch(function () use ($contact) {
@@ -69,8 +91,8 @@ class ContactController extends Controller
         }
 
         return $request->expectsJson() || $request->ajax()
-            ? response()->json(['success' => true])
-            : back()->with('success', 'Thank you! Your message has been sent. Our team will get in touch.');
+            ? response()->json(['success' => true, 'contact_id' => $contact->getKey()])
+            : redirect()->route('contact')->with('success', 'Thank you! Your message has been sent. Our team will get in touch.');
     }
 
     public function destroy($id)
